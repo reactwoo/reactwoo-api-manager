@@ -107,6 +107,7 @@ require_once __DIR__ . '/maintenance-bundle.php';
 require_once __DIR__ . '/staging-fixes.php';
 require_once __DIR__ . '/refund-cancel.php';
 require_once __DIR__ . '/first-payment.php';
+require_once __DIR__ . '/account-logger.php';
 // 2.1.22 S2 tests load the real licence-server client, so they run in a separate process.
 passthru( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/s2-domain-lookup.php' ), $rw_s2_rc );
 if ( 0 !== $rw_s2_rc ) {
