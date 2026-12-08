@@ -4,7 +4,7 @@ Tags: woocommerce, subscriptions, license, reactwoo
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.1.23
+Stable tag: 2.1.24
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,6 +22,11 @@ ReactWoo API Manager provisions and syncs subscription licences with the ReactWo
 4. Configure the license server URL on the same settings screen.
 
 == Changelog ==
+
+= 2.1.24 =
+* Security: the account diagnostics logger no longer writes to the PHP error log (often a web-readable debug.log). It used to log every account-page request URI, including the WordPress Connect callback with its application password.
+* The logger is now off unless REACTWOO_API_MANAGER_ACCOUNT_DEBUG or the reactwoo_api_manager_account_debug option is set; WP_DEBUG alone no longer turns it on. When on, it writes only to the WooCommerce log, with query strings stripped and credential-like values redacted. Define REACTWOO_API_MANAGER_ACCOUNT_DEBUG_ERROR_LOG as well to also write to the PHP error log.
+* Maintenance bundle log redaction also removes application passwords.
 
 = 2.1.23 =
 * Refund and cancel now send the store key in the X-RW-Master-Key header on PUT api/licenses/{id}/status, the same way provision and sync already do. A body api_key is still sent for older licence servers.

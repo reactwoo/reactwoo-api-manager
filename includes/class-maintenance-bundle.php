@@ -417,7 +417,7 @@ class ReactWoo_Maintenance_Bundle {
 	 * @return mixed
 	 */
 	public static function redact( $value ) {
-		$blocked = array( 'license_key', 'licence_key', 'licensekey', 'api_key', 'master_key', 'password', 'secret' );
+		$blocked = array( 'license_key', 'licence_key', 'licensekey', 'api_key', 'master_key', 'password', 'secret', 'app_password', 'application_password', 'user_pass' );
 		if ( is_array( $value ) ) {
 			$out = array();
 			foreach ( $value as $key => $item ) {
